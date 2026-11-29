@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keya’s Abyss</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#E4E2DC; --ink:#0E0E0E; --pink:#FF2D78; --mute:#4A4A4A;
+  --head:Anton,Impact,"Arial Narrow",sans-serif;
+  --body:"Special Elite","Courier New",Courier,monospace;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--paper:#0E0E0E;--ink:#EDEAE3;--pink:#FF3D86;--mute:#A6A29A}
+}
+:root[data-theme="dark"]{--paper:#0E0E0E;--ink:#EDEAE3;--pink:#FF3D86;--mute:#A6A29A}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--body);overflow-x:hidden}
+a{color:inherit;text-decoration-color:var(--pink);text-decoration-thickness:3px;text-underline-offset:4px}
+a:hover{color:var(--pink)}
+a:focus-visible{outline:3px solid var(--pink);outline-offset:4px}
+.page{max-width:1080px;margin:0 auto;padding:0 24px}
+nav{display:flex;gap:28px;padding:24px 0 0;font:400 20px/1 var(--head);letter-spacing:.06em;text-transform:uppercase}
+nav a{text-decoration:none}
+nav a:hover{text-decoration:line-through;text-decoration-color:var(--pink)}
+.hero{padding:48px 0 72px}
+.rn{margin:0;display:flex;flex-direction:column;gap:6px;font:400 clamp(60px,15vw,168px)/1 var(--head);text-transform:uppercase}
+.word{display:flex;flex-wrap:nowrap}
+.rn span{display:block;padding:.02em .1em;margin-right:-2px}
+.rn span:nth-child(3n+1){background:var(--ink);color:var(--paper);transform:rotate(-3deg)}
+.rn span:nth-child(3n+2){background:var(--pink);color:#0E0E0E;transform:rotate(2deg) translateY(-6px)}
+.rn span:nth-child(3n){background:var(--paper);color:var(--ink);border:3px solid var(--ink);transform:rotate(-1.5deg)}
+.rn .gap{background:none!important;border:0!important;padding:0 .12em}
+.tag{max-width:30em;margin:36px 0 0;font-size:20px;line-height:1.5}
+.rip{height:30px;background:var(--ink);clip-path:polygon(0 0,100% 0,100% 35%,97% 100%,93% 25%,89% 85%,84% 20%,80% 100%,75% 30%,70% 90%,64% 15%,59% 100%,53% 35%,48% 85%,42% 20%,37% 100%,31% 30%,26% 90%,20% 15%,14% 100%,9% 30%,4% 85%,0 25%)}
+section{padding:84px 0 0}
+h2{display:inline-block;margin:0 0 40px;padding:2px 16px;font:400 clamp(34px,6vw,56px)/1.15 var(--head);text-transform:uppercase;background:var(--ink);color:var(--paper);transform:rotate(-1.2deg);box-shadow:6px 6px 0 var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:48px 32px}
+figure{margin:0;position:relative;transition:transform .15s}
+figure:nth-child(odd){transform:rotate(-1.2deg)}
+figure:nth-child(even){transform:rotate(1deg)}
+figure:hover{transform:rotate(0) translateY(-4px)}
+figure::before{content:"";position:absolute;top:-12px;left:50%;width:84px;height:24px;margin-left:-42px;background:var(--pink);opacity:.85;transform:rotate(-4deg);z-index:1}
+.pic{aspect-ratio:4/5;border:3px solid var(--ink);box-shadow:7px 7px 0 var(--ink);background-color:var(--paper)}
+figure:nth-child(1) .pic{background:radial-gradient(circle at 32% 38%,var(--pink) 0 20%,transparent 21%),repeating-linear-gradient(45deg,var(--ink) 0 2px,transparent 2px 11px)}
+figure:nth-child(2) .pic{aspect-ratio:1;background:conic-gradient(from 90deg at 50% 60%,var(--ink),var(--pink),var(--ink))}
+figure:nth-child(3) .pic{background:radial-gradient(var(--ink) 1.6px,transparent 2.2px) 0 0/11px 11px,var(--pink)}
+figure:nth-child(4) .pic{background:repeating-linear-gradient(90deg,var(--ink) 0 14px,var(--paper) 14px 22px)}
+figure:nth-child(5) .pic{aspect-ratio:1;background:radial-gradient(circle at 50% 118%,var(--pink) 0 42%,var(--ink) 43%)}
+figure:nth-child(6) .pic{background:linear-gradient(135deg,var(--ink) 50%,var(--pink) 50%)}
+figcaption{margin-top:20px;line-height:1.4}
+figcaption b{display:block;font:400 22px/1.2 var(--head);letter-spacing:.03em;text-transform:uppercase}
+figcaption span{color:var(--mute);font-size:15px}
+.about p{max-width:34em;margin:0 0 20px;padding-left:20px;border-left:6px solid var(--pink)}
+.contact p{margin:0 0 16px;max-width:30em}
+.big{display:inline-block;font:400 clamp(28px,6vw,60px)/1.15 var(--head);text-transform:uppercase;word-break:break-word}
+footer{margin:96px 0 0;padding:28px 0 56px;border-top:3px solid var(--ink);color:var(--mute);font-size:15px}
+@media (max-width:560px){nav{gap:20px}.page{padding:0 18px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}figure{transition:none}}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav aria-label="Sections">
+    <a href="#gallery">Gallery</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <header class="hero">
+    <h1 class="rn" aria-label="Keya’s Abyss">
+      <div class="word" aria-hidden="true"><span>K</span><span>E</span><span>Y</span><span>A</span><span>’</span><span>S</span></div>
+      <div class="word" aria-hidden="true"><span>A</span><span>B</span><span>Y</span><span>S</span><span>S</span></div>
+    </h1>
+    <p class="tag">Art made in the dark. Loud, raw and unpolished on purpose.</p>
+  </header>
+</div>
+<div class="rip" aria-hidden="true"></div>
+<div class="page">
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="grid">
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork one"></div><figcaption><b>Title of piece one</b><span>Medium, 2026</span></figcaption></figure>
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork two"></div><figcaption><b>Title of piece two</b><span>Medium, 2026</span></figcaption></figure>
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork three"></div><figcaption><b>Title of piece three</b><span>Medium, 2025</span></figcaption></figure>
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork four"></div><figcaption><b>Title of piece four</b><span>Medium, 2025</span></figcaption></figure>
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork five"></div><figcaption><b>Title of piece five</b><span>Medium, 2024</span></figcaption></figure>
+      <figure><div class="pic" role="img" aria-label="Placeholder for artwork six"></div><figcaption><b>Title of piece six</b><span>Medium, 2024</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>About</h2>
+    <p>I’m Keya. Write a few lines here about your art: what you make, what you use, and what keeps dragging you back to the dark.</p>
+    <p>Add what you’re working on now, or what you want people to feel when they look at your work.</p>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p>Commissions, collabs, prints, or just to say something. Write to me.</p>
+    <a class="big" href="mailto:you@example.com">you@example.com</a>
+  </section>
+
+  <footer>© 2026 Keya’s Abyss. All art belongs to Keya.</footer>
+</div>
+</body>
+</html>
